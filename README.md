@@ -17,3 +17,6 @@ gradle --no-daemon :app:assembleDebug
 
 ## تنبيه
 هذه نواة أولية وليست إصداراً إنتاجياً. لم تُضف بعد الذاكرة الدائمة للمحادثات، اختيار النماذج، الوكلاء والأدوات، تحليل الملفات، البحث، الصوت أو اختبارات الجهاز. توفر الاستدلال المجاني يعتمد على حدود وشروط مزود الخدمة، ولا يمكن ضمانه بلا حدود.
+
+
+Build validation is configured in `.github/workflows/android-ci.yml` and runs on branch updates.
