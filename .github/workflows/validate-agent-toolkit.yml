@@ -1,0 +1,26 @@
+name: Validate Agent Toolkit
+on:
+  push:
+    paths:
+      - '.devcontainer/**'
+      - 'scripts/setup-agent-toolkit.sh'
+      - 'docs/AGENT_TOOLKIT.md'
+      - '.github/workflows/validate-agent-toolkit.yml'
+  pull_request:
+    paths:
+      - '.devcontainer/**'
+      - 'scripts/setup-agent-toolkit.sh'
+      - 'docs/AGENT_TOOLKIT.md'
+      - '.github/workflows/validate-agent-toolkit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate devcontainer JSON
+        run: python -m json.tool .devcontainer/devcontainer.json >/dev/null
+      - name: Validate shell syntax
+        run: bash -n scripts/setup-agent-toolkit.sh
