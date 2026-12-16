@@ -62,6 +62,11 @@ if ! command -v cli-hub >/dev/null 2>&1; then
   pipx install cli-anything-hub || echo "WARN: CLI-Hub installation failed; see log."
 fi
 
+# Install Codex CLI in the Codespace; authentication remains in the user's control.
+if ! command -v codex >/dev/null 2>&1; then
+  npm install --global @openai/codex || echo "WARN: Codex CLI installation failed; see log."
+fi
+
 # Context Mode is local and free; configure its Codex hooks only when Codex exists.
 if ! command -v context-mode >/dev/null 2>&1; then
   npm install --global context-mode || echo "WARN: context-mode npm installation failed; see log."
@@ -81,6 +86,12 @@ if [[ "${INSTALL_T3_CODE:-0}" == "1" ]] && ! command -v t3 >/dev/null 2>&1; then
   curl -fsSL https://t3.codes/install.sh | sh
 fi
 
+if command -v blender >/dev/null 2>&1; then
+  BLENDER_STATUS="$(command -v blender)"
+else
+  BLENDER_STATUS="not installed (skills are installed; binary is opt-in)"
+fi
+
 {
   echo "# AASER AI Free — Agent Toolkit installation report"
   echo
@@ -91,7 +102,7 @@ fi
   echo "- CLI-Hub: $(command -v cli-hub || echo unavailable)"
   echo "- context-mode: $(command -v context-mode || echo unavailable)"
   echo "- Codex CLI: $(command -v codex || echo not installed in this container)"
-  echo "- Blender: $(command -v blender || echo skills installed; binary is opt-in)"
+  echo "- Blender: $BLENDER_STATUS"
   echo "- Project skills: $(find .agents/skills -mindepth 2 -maxdepth 2 -name SKILL.md | wc -l)"
   echo
   echo "Optional: INSTALL_BLENDER=1 bash scripts/setup-agent-toolkit.sh"
