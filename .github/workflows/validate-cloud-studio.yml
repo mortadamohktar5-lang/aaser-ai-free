@@ -1,0 +1,33 @@
+name: Validate AASER Cloud Studio
+on:
+  push:
+    branches: [main, 'feat/**']
+    paths:
+      - 'index.html'
+      - 'styles.css'
+      - 'app.js'
+      - 'manifest.webmanifest'
+      - 'icon.svg'
+      - 'sw.js'
+      - 'scripts/validate-cloud-studio.sh'
+      - '.github/workflows/validate-cloud-studio.yml'
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'styles.css'
+      - 'app.js'
+      - 'manifest.webmanifest'
+      - 'icon.svg'
+      - 'sw.js'
+      - 'scripts/validate-cloud-studio.sh'
+      - '.github/workflows/validate-cloud-studio.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate app and manifest
+        run: bash scripts/validate-cloud-studio.sh
